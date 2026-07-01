@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-20260701-24EC",
+  "title": "Simulated Outage: Progressive Congestion",
+  "date": "2026-07-01T17:07:19Z",
+  "severity": "High",
+  "status": "Resolved",
+  "description": "Simulated anomaly 'progressive_congestion' was triggered and successfully remediated via Copilot playbook execution.",
+  "root_cause_analysis": "Traffic volume on the affected link has been building steadily and is approaching interface saturation. Likely driven by bulk data transfers, backup jobs, or application traffic surge exceeding QoS policy limits.",
+  "resolution_steps": [
+    "Anomaly detected by Predictive ML Engine",
+    "Root cause isolated to specific network segment",
+    "Auto-Playbook executed successfully",
+    "Fault state cleared in simulation engine"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-008",
+  "title": "SD-WAN Tunnel Flap — BRANCH-2 Broadband Path",
+  "fault_type": "TUNNEL_DEGRADATION",
+  "severity": "MEDIUM",
+  "status": "resolved",
+  "date": "2026-07-01T08:10:00Z",
+  "duration_minutes": 55,
+  "lead_time_min": 24,
+  "prediction_accuracy": 0.82,
+  "time_saved_min": 24,
+  "root_cause": "Intermittent packet loss (2–8%) on the BRANCH-2 broadband SD-WAN path caused repeated BFD session failures. The SD-WAN controller was oscillating between MPLS and broadband paths every 3–5 minutes, causing user-visible reconnects on active sessions. Root cause was ISP-side CG-NAT timeout misalignment.",
+  "resolution": "BFD minimum interval increased from 300ms to 1000ms to reduce false positives. SD-WAN path stability timer set to 5 minutes to prevent rapid oscillation. ISP engaged to investigate CG-NAT timeout settings.",
+  "affected_sites": ["BRANCH-2"],
+  "affected_devices": ["br2-ce01"],
+  "affected_services": ["SD-WAN Overlay", "VPN-CORP"]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isro-noc-copilot"
+version = "1.0.0"
+description = "Air-Gapped Predictive Copilot for Secure MPLS Operations"
+authors = [
+    { name = "NOC Team" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "prophet",
+    "networkx"
+]
+
+[project.scripts]
+noc-copilot = "cli:main"
+
+[tool.setuptools]
+packages = ["llm", "models", "simulation", "backend", "telemetry"]
+py-modules = ["cli"]

@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-003",
+  "title": "IPSec Tunnel Degradation — BRANCH-3 SD-WAN Overlay",
+  "fault_type": "TUNNEL_DEGRADATION",
+  "severity": "HIGH",
+  "status": "resolved",
+  "date": "2026-06-17T14:22:00Z",
+  "duration_minutes": 30,
+  "lead_time_min": 26,
+  "prediction_accuracy": 0.85,
+  "time_saved_min": 26,
+  "root_cause": "Packet loss on the BRANCH-3 SD-WAN IPSec overlay rose from 0.2% to 6.8% over 30 minutes. Telemetry confirmed the primary ISP link at BRANCH-3 was experiencing congestion. The SD-WAN controller did not trigger path failover because the SLA threshold was set to 10% loss — too permissive.",
+  "resolution": "SD-WAN SLA packet-loss threshold tightened from 10% to 3%. Failover trigger now activates within 2 minutes of threshold breach. ISP ticket raised for primary link investigation.",
+  "affected_sites": ["BRANCH-3", "HUB"],
+  "affected_devices": ["br3-ce01", "hub-pe01"],
+  "affected_services": ["Voice", "SD-WAN Overlay"]
+}

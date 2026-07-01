@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-004",
+  "title": "QoS Policy Drift — hub-pe01 Core Router",
+  "fault_type": "POLICY_DRIFT",
+  "severity": "MEDIUM",
+  "status": "resolved",
+  "date": "2026-06-20T11:05:00Z",
+  "duration_minutes": 35,
+  "lead_time_min": 20,
+  "prediction_accuracy": 0.79,
+  "time_saved_min": 20,
+  "root_cause": "A scheduled software upgrade on hub-pe01 reset the QoS service-policy configuration to factory defaults. VoIP class (EF) lost strict priority queuing and was downgraded to best-effort, causing elevated jitter (>30ms) across all VPN-VOICE circuits.",
+  "resolution": "QoS policy re-applied from golden config stored in Config Intelligence module. Upgrade runbook updated to include post-upgrade config verification step. Automated config drift detection alert added.",
+  "affected_sites": ["HUB", "BRANCH-1", "BRANCH-2", "BRANCH-3"],
+  "affected_devices": ["hub-pe01"],
+  "affected_services": ["VPN-VOICE", "Video-Conferencing"]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-005",
+  "title": "BGP Route Flap — dc-pe01 DATACENTER Peering",
+  "fault_type": "BGP_ROUTE_FLAP",
+  "severity": "CRITICAL",
+  "status": "resolved",
+  "date": "2026-06-23T03:50:00Z",
+  "duration_minutes": 40,
+  "lead_time_min": 31,
+  "prediction_accuracy": 0.91,
+  "time_saved_min": 31,
+  "root_cause": "BGP session between dc-pe01 and the upstream provider peer flapped 7 times in 40 minutes due to a holdtime mismatch. The upstream ISP had reduced their BGP holdtime from 90s to 30s during a maintenance window without coordination. dc-pe01 was still configured at 90s, causing repeated keepalive failures and route withdrawals.",
+  "resolution": "BGP holdtime on dc-pe01 aligned to match ISP configuration (30s keepalive, 90s holdtime). Pre-change communication process established with ISP. BGP flap detection added to alerting system.",
+  "affected_sites": ["DATACENTER", "HUB"],
+  "affected_devices": ["dc-pe01", "dc-p01", "hub-pe01"],
+  "affected_services": ["VPN-CORP", "ERP", "Internet Peering"]
+}

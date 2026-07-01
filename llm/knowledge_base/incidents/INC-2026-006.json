@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-006",
+  "title": "Link Saturation — BRANCH-1 Dual-ISP Failover",
+  "fault_type": "PROGRESSIVE_CONGESTION",
+  "severity": "HIGH",
+  "status": "resolved",
+  "date": "2026-06-26T16:30:00Z",
+  "duration_minutes": 45,
+  "lead_time_min": 28,
+  "prediction_accuracy": 0.86,
+  "time_saved_min": 28,
+  "root_cause": "Primary ISP link at BRANCH-1 failed, causing all traffic to failover to the secondary 10 Mbps link. Accumulated traffic exceeded secondary link capacity within 8 minutes. The SD-WAN path selection policy did not rate-limit non-critical traffic on failover paths.",
+  "resolution": "SD-WAN traffic shaping policy updated to enforce 60% bandwidth cap on non-critical applications when operating on backup links. Escalation playbook for ISP failover events created and ingested into knowledge base.",
+  "affected_sites": ["BRANCH-1"],
+  "affected_devices": ["br1-ce01"],
+  "affected_services": ["VPN-CORP", "VoIP", "Video-Conferencing"]
+}

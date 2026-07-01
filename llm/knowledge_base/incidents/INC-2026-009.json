@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-009",
+  "title": "QoS Policy Drift — BRANCH-3 CE Router",
+  "fault_type": "POLICY_DRIFT",
+  "severity": "MEDIUM",
+  "status": "resolved",
+  "date": "2026-07-01T10:45:00Z",
+  "duration_minutes": 60,
+  "lead_time_min": 19,
+  "prediction_accuracy": 0.77,
+  "time_saved_min": 19,
+  "root_cause": "Config Intelligence detected that br3-ce01 QoS service-policy had drifted from the golden baseline. The DSCP remarking policy for AF41 (video) was missing, causing video traffic to be treated as best-effort. This followed an emergency patch applied by the on-site team to resolve an unrelated interface error. The patch accidentally overwrote the QoS config block.",
+  "resolution": "QoS configuration restored from golden config snapshot. Emergency patch reapplied in a targeted manner preserving QoS settings. Change management process updated: all emergency patches must be reviewed by NOC before application.",
+  "affected_sites": ["BRANCH-3"],
+  "affected_devices": ["br3-ce01"],
+  "affected_services": ["Video-Conferencing", "VPN-VOICE"]
+}

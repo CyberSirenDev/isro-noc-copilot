@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-001",
+  "title": "Progressive Congestion — br1-ce01 Uplink",
+  "fault_type": "PROGRESSIVE_CONGESTION",
+  "severity": "CRITICAL",
+  "status": "resolved",
+  "date": "2026-06-10T04:12:00Z",
+  "duration_minutes": 20,
+  "lead_time_min": 22,
+  "prediction_accuracy": 0.93,
+  "time_saved_min": 22,
+  "root_cause": "Nightly backup traffic from BRANCH-1 to DATACENTER saturated the br1-ce01 WAN uplink to 97% utilization between 02:00–04:00 IST. QoS policy did not adequately prioritize VoIP (EF class) causing jitter and call drops.",
+  "resolution": "Backup window shifted to 00:00–01:30 IST. EF class bandwidth reservation increased from 15% to 25%. Rate-limiter applied to BE class backup streams.",
+  "affected_sites": ["BRANCH-1", "HUB"],
+  "affected_devices": ["br1-ce01", "hub-pe01"],
+  "affected_services": ["VoIP", "Video-Conferencing"]
+}

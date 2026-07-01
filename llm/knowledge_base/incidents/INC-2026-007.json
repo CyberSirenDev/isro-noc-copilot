@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-007",
+  "title": "OSPF Adjacency Loss — dc-p01 Core",
+  "fault_type": "LATENCY_DRIFT",
+  "severity": "CRITICAL",
+  "status": "resolved",
+  "date": "2026-06-29T01:15:00Z",
+  "duration_minutes": 50,
+  "lead_time_min": 35,
+  "prediction_accuracy": 0.94,
+  "time_saved_min": 35,
+  "root_cause": "High CPU utilization on dc-p01 (92% sustained for 12 minutes) caused OSPF hello packet processing delays, resulting in adjacency timeout with dc-pe01. Traffic was rerouted via a suboptimal path with 40ms additional latency. CPU spike traced to a runaway SNMP polling process.",
+  "resolution": "SNMP polling process restarted and rate-limited. OSPF dead interval extended from 40s to 60s on core links to provide headroom during transient CPU spikes. CPU threshold alerting added to NOC dashboard.",
+  "affected_sites": ["DATACENTER", "HUB"],
+  "affected_devices": ["dc-p01", "dc-pe01"],
+  "affected_services": ["VPN-CORP", "VPN-MGMT", "SD-WAN Control Plane"]
+}

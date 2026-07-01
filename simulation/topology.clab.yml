@@ -1,0 +1,67 @@
+name: isro-noc-simulator
+
+topology:
+  kinds:
+    linux:
+      image: frrouting/frr:v8.5.1
+      binds:
+        - configs/${node}:/etc/frr/
+
+  nodes:
+    # ── Branch Sites (Customer Edge) ──
+    br1-ce01:
+      kind: linux
+    br2-ce01:
+      kind: linux
+    br3-ce01:
+      kind: linux
+
+    # ── Hub Site (Provider Edge) ──
+    hub-pe01:
+      kind: linux
+
+    # ── Datacenter Site (P Core and PE) ──
+    dc-p01:
+      kind: linux
+    dc-pe01:
+      kind: linux
+
+    # ── Traffic Generators (End Hosts) ──
+    br1-host:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iperf3
+    br2-host:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iperf3
+    br3-host:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iperf3
+    dc-host:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iperf3
+
+  links:
+    # Branch CE to Hub PE (MPLS Underlay WAN)
+    - endpoints: ["br1-ce01:eth1", "hub-pe01:eth1"]
+    - endpoints: ["br2-ce01:eth1", "hub-pe01:eth2"]
+    - endpoints: ["br3-ce01:eth1", "hub-pe01:eth3"]
+
+    # Hub PE to DC P (MPLS Core)
+    - endpoints: ["hub-pe01:eth4", "dc-p01:eth1"]
+
+    # DC P to DC PE (MPLS Core)
+    - endpoints: ["dc-p01:eth2", "dc-pe01:eth1"]
+
+    # End Hosts to their respective CE/PE routers (LAN/VRF)
+    - endpoints: ["br1-host:eth1", "br1-ce01:eth2"]
+    - endpoints: ["br2-host:eth1", "br2-ce01:eth2"]
+    - endpoints: ["br3-host:eth1", "br3-ce01:eth2"]
+    - endpoints: ["dc-host:eth1", "dc-pe01:eth2"]

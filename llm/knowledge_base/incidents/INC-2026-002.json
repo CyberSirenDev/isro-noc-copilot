@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-002",
+  "title": "Latency Drift — VPN-CORP BRANCH-2 to HUB",
+  "fault_type": "LATENCY_DRIFT",
+  "severity": "HIGH",
+  "status": "resolved",
+  "date": "2026-06-13T09:45:00Z",
+  "duration_minutes": 25,
+  "lead_time_min": 18,
+  "prediction_accuracy": 0.88,
+  "time_saved_min": 18,
+  "root_cause": "Incremental latency increase on BRANCH-2 HUB path detected over a 45-minute window. Root cause identified as suboptimal OSPF route selection after a metric change was pushed to br2-ce01. Traffic was routed via a higher-latency backup path instead of the primary MPLS tunnel.",
+  "resolution": "OSPF metric reverted to baseline on br2-ce01. Primary MPLS path restored. Change management ticket raised to enforce peer review for metric adjustments.",
+  "affected_sites": ["BRANCH-2", "HUB"],
+  "affected_devices": ["br2-ce01", "hub-pe01"],
+  "affected_services": ["ERP", "SD-WAN Overlay"]
+}

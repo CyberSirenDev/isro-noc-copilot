@@ -1,0 +1,17 @@
+{
+  "id": "INC-2026-010",
+  "title": "BGP Route Flap — BRANCH-1 Provider Edge",
+  "fault_type": "BGP_ROUTE_FLAP",
+  "severity": "HIGH",
+  "status": "resolved",
+  "date": "2026-07-01T13:20:00Z",
+  "duration_minutes": 65,
+  "lead_time_min": 29,
+  "prediction_accuracy": 0.89,
+  "time_saved_min": 29,
+  "root_cause": "BGP flap detection analysis identified 12 consecutive route withdrawals and re-advertisements on the br1-ce01 to hub-pe01 BGP session. Traced to interface input errors on the MPLS uplink caused by a faulty SFP transceiver. Error counters climbed from 0 to 2,400 over 25 minutes before the session reset.",
+  "resolution": "Faulty SFP transceiver replaced on br1-ce01 WAN port. BGP session stabilized. Interface error rate returned to zero. Spare transceiver inventory policy updated to ensure minimum 2 spares per site.",
+  "affected_sites": ["BRANCH-1", "HUB"],
+  "affected_devices": ["br1-ce01", "hub-pe01"],
+  "affected_services": ["VPN-CORP", "ERP", "VoIP"]
+}

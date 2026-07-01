@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "id": "br1-ce01",
+      "label": "br1-ce01",
+      "role": "CE",
+      "site": "BRANCH-1",
+      "loopback_ip": "10.1.1.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": true,
+      "group": "BRANCH-1"
+    },
+    {
+      "id": "br2-ce01",
+      "label": "br2-ce01",
+      "role": "CE",
+      "site": "BRANCH-2",
+      "loopback_ip": "10.1.2.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": true,
+      "group": "BRANCH-2"
+    },
+    {
+      "id": "br3-ce01",
+      "label": "br3-ce01",
+      "role": "CE",
+      "site": "BRANCH-3",
+      "loopback_ip": "10.1.3.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": true,
+      "group": "BRANCH-3"
+    },
+    {
+      "id": "hub-pe01",
+      "label": "hub-pe01",
+      "role": "HUB-PE",
+      "site": "HUB",
+      "loopback_ip": "10.10.0.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": true,
+      "group": "HUB"
+    },
+    {
+      "id": "dc-p01",
+      "label": "dc-p01",
+      "role": "P",
+      "site": "DC",
+      "loopback_ip": "10.100.0.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": false,
+      "group": "DC"
+    },
+    {
+      "id": "dc-pe01",
+      "label": "dc-pe01",
+      "role": "DC-PE",
+      "site": "DC",
+      "loopback_ip": "10.100.0.2",
+      "bgp_asn": 65000,
+      "sdwan_enabled": false,
+      "group": "DC"
+    },
+    {
+      "id": "br4-ce01",
+      "label": "br4-ce01",
+      "role": "CE",
+      "site": "HUB",
+      "loopback_ip": "10.1.99.1",
+      "bgp_asn": 65000,
+      "sdwan_enabled": true,
+      "group": "HUB"
+    }
+  ],
+  "links": [
+    {
+      "id": "br1-ce01:GigabitEthernet0/0--hub-pe01:GigabitEthernet0/1",
+      "source": "br1-ce01",
+      "target": "hub-pe01",
+      "bandwidth_mbps": 100,
+      "mpls_enabled": true,
+      "type": "fiber"
+    },
+    {
+      "id": "br2-ce01:GigabitEthernet0/0--hub-pe01:GigabitEthernet0/2",
+      "source": "br2-ce01",
+      "target": "hub-pe01",
+      "bandwidth_mbps": 100,
+      "mpls_enabled": true,
+      "type": "fiber"
+    },
+    {
+      "id": "br3-ce01:GigabitEthernet0/0--hub-pe01:GigabitEthernet0/3",
+      "source": "br3-ce01",
+      "target": "hub-pe01",
+      "bandwidth_mbps": 100,
+      "mpls_enabled": true,
+      "type": "fiber"
+    },
+    {
+      "id": "hub-pe01:GigabitEthernet1/0--dc-p01:GigabitEthernet0/0",
+      "source": "hub-pe01",
+      "target": "dc-p01",
+      "bandwidth_mbps": 1000,
+      "mpls_enabled": true,
+      "type": "fiber"
+    },
+    {
+      "id": "dc-p01:GigabitEthernet0/1--dc-pe01:GigabitEthernet0/0",
+      "source": "dc-p01",
+      "target": "dc-pe01",
+      "bandwidth_mbps": 10000,
+      "mpls_enabled": true,
+      "type": "fiber"
+    },
+    {
+      "id": "br4-ce01--hub-pe01-pwq9lvm",
+      "source": "br4-ce01",
+      "target": "hub-pe01",
+      "bandwidth_mbps": 100,
+      "mpls_enabled": true,
+      "type": "fiber"
+    }
+  ],
+  "tunnels": [
+    {
+      "id": "tunnel-br1-ce01-hub",
+      "source": "br1-ce01",
+      "target": "hub-pe01",
+      "protocol": "IPSec",
+      "vrf": "VPN-CORP"
+    },
+    {
+      "id": "tunnel-br2-ce01-hub",
+      "source": "br2-ce01",
+      "target": "hub-pe01",
+      "protocol": "IPSec",
+      "vrf": "VPN-CORP"
+    },
+    {
+      "id": "tunnel-br3-ce01-hub",
+      "source": "br3-ce01",
+      "target": "hub-pe01",
+      "protocol": "IPSec",
+      "vrf": "VPN-CORP"
+    }
+  ],
+  "positions": {
+    "hub-pe01": {
+      "x": 641.4776043532521,
+      "y": 196.85065750971728
+    },
+    "br3-ce01": {
+      "x": 506.23256939495184,
+      "y": 100.52808907052535
+    },
+    "br4-ce01": {
+      "x": 399.24345693705544,
+      "y": 205.48597835659575
+    }
+  }
+}

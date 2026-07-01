@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-07-01T19:43:24.038430",
+  "dataset": {
+    "total_samples": 4321,
+    "normal_samples": 3959,
+    "fault_samples": 362,
+    "fault_classes": [
+      "BGP_ROUTE_FLAP",
+      "LATENCY_DRIFT",
+      "MPLS_UNDERLAY_FAILURE",
+      "NORMAL",
+      "POLICY_DRIFT",
+      "PROGRESSIVE_CONGESTION",
+      "TUNNEL_DEGRADATION"
+    ],
+    "features": 52
+  },
+  "models": {
+    "isolation_forest": "trained",
+    "ensemble_classifier": "trained",
+    "lstm_forecaster": "rule-based (train with --lstm flag for PyTorch version)"
+  }
+}
